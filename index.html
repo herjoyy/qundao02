@@ -573,6 +573,9 @@ body.ops-mode #app,body.ops-mode #sheetWrap{display:none}body.ops-mode{backgroun
 .prof-head .av{width:72px;height:72px}
 .role-pill{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:999px;background:var(--skySoft);color:var(--sky);font-weight:500;margin-top:2px}
 .role-pill.m{background:var(--mintSoft);color:#178A72}
+.rr-btn{font:inherit;color:inherit}.rr-btn:hover{background:var(--mintSoft)}
+.role-pill.also{background:transparent;box-shadow:inset 0 0 0 1px currentColor;opacity:.8;margin-left:4px}.pills .role-pill.also{margin-left:0}
+.ctx-hint{font-size:12px;color:var(--muted);margin:8px 2px 0;display:flex;align-items:center;gap:6px}.ctx-hint i{width:6px;height:6px;border-radius:50%;background:var(--pink);flex:none}
 .voy{padding:13px 0;border-bottom:1px solid var(--line)}
 .voy:last-child{border-bottom:0}
 .voy .t{font-size:14.5px;font-weight:500}
@@ -713,7 +716,8 @@ body.ops-mode #app,body.ops-mode #sheetWrap{display:none}body.ops-mode{backgroun
 .composer{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:0;background:var(--paper);padding:8px 0 2px}
 .udot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-left:6px;vertical-align:1px}
 .tab.has-dot::before{content:"";position:absolute;top:5px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#E8484F;border:1.5px solid var(--paper)}
-.composer .btn{white-space:nowrap;flex:none}
+.composer .btn{white-space:nowrap;flex:none;width:auto;padding:0 20px;align-self:stretch}.composer textarea{min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);resize:none;font-size:15px;line-height:1.5}
+.thread-in{animation:threadIn .28s ease-out}@keyframes threadIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 
 /* ===== v6 additions ===== */
 svg.shell{width:15px;height:15px;vertical-align:-3px;margin-right:2px;display:inline-block}
@@ -1471,7 +1475,8 @@ const PEOPLE={
   works:[{kind:'demo',title:'《远岸》小样',desc:'英文 EP 第一首，钢琴弹唱版',seed:3},{kind:'live',title:'第一次小型首唱会',desc:'家人朋友都在台下',seed:11}],
   reviews:[['ali','需求写得很清楚，回款也准时。下次还想合作。',5]]},
  mo:{name:'眼圈 Mo',main:'musician',av:'jelly',city:'中国|北京|北京',remote:true,bio:'做独立电子抒情，编曲里每个音效都在替歌词讲故事。白天在片场做声音设计。',
-  arch:{musician:{roles:['制作人','编曲'],genres:['电子','实验'],instr:['合成器'],stage:'全职音乐人',ach:['独立发行专辑 1 张','台湾独立音乐平台 年度推荐']}},
+  arch:{musician:{roles:['制作人','编曲'],genres:['电子','实验'],instr:['合成器'],stage:'全职音乐人',ach:['独立发行专辑 1 张','台湾独立音乐平台 年度推荐']},
+   crew:{skills:{录音:2,现场调音:2},years:'1-3 年',exp:'白天在片场做声音设计和同期录音，也帮朋友的演出调过音。'}},
   credit:{done:6,rating:4.7,ontime:92,again:83},pts:260,cert:[],
   works:[{kind:'demo',title:'《晚到的雨》demo',desc:'间奏里藏着漏电的水声和雷声',seed:7},{kind:'data',title:'跨平台反馈截图',desc:'两个平台的数据对比',seed:9}],
   reviews:[['zhou','对数据很敏感，复盘会开得很高效。',5],['qiqi','给了很多剪辑上的自由。',4]]},
@@ -1721,6 +1726,9 @@ function rwChips(s){const paid=s.rw.includes('pay')||s.rw.includes('share');
  return `<span class="rw ${paid?'paid':'free'}">${paid?(s.rw.includes('pay')?'有偿':'分成'):'无报酬'}${s.amt?' · '+esc(s.amt):''}</span>`+s.rw.filter(r=>r!=='pay'&&r!=='share').map(r=>`<span class="rw">${RW[r]}</span>`).join('')}
 function rankPill(r){if(r==='新人')return'';return `<span class="rank-pill r-${r}">${r==='认证'?'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.4 1.2 1.8-.2.4 1.8 1.5 1-.8 1.7.3 1.8-1.8.5-.9 1.6L6 9.7 4.1 10.4l-.9-1.6-1.8-.5.3-1.8L.9 4.8l1.5-1 .4-1.8 1.8.2z" fill="currentColor"/><path d="M4 6l1.4 1.4L8.2 4.6" stroke="#fff" stroke-width="1.2" fill="none"/></svg>':''}${r}</span>`}
 function rolePill(main){return `<span class="role-pill ${main==='musician'?'m':''}">${main==='musician'?'音乐人':'幕后人'}</span>`}
+/* 双身份：主身份标签 + 第二身份的浅色标签 */
+function rolePills(pp){const o=pp.main==='musician'?'crew':'musician';if(!(pp.arch&&pp.arch[o]))return rolePill(pp.main);return `<span class="role-pill ${pp.main==='musician'?'m':''}">${pp.main==='musician'?'音乐人':'幕后人'} · 主</span><span class="role-pill also ${o==='musician'?'m':''}" title="也有${o==='musician'?'音乐人':'幕后人'}资料卡">${o==='musician'?'也是音乐人':'也做幕后'}</span>`}
+const ctxOf=tag=>isMusicTag(tag)?'musician':'crew';
 function domDot(tag){return `<i class="dot" style="background:${domOf(tag).c}"></i>`}
 const RING_SEEN=new Set();
 function ringSVG(pct,key){const c=2*Math.PI*16,anim=key&&!RING_SEEN.has(key);if(key)RING_SEEN.add(key);return `<div class="mring ${pct>=75?'hi':''} ${anim?'anim':''}" data-n="${pct}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" style="stroke:${pct>=75?'var(--pink)':'var(--sky)'};--c:${f(c)};stroke-dashoffset:${f(c*(1-pct/100))}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${f(c)} ${f(c)}" class="arc"/></svg><span>${pct}</span></div>`}
@@ -1925,7 +1933,7 @@ function fbStatus(c){const f=c.fb,steps=[['提交反馈',1],['对方回应',f.st
 function postedCard(p){const st=pStatus(p);
  const rows=p.slots.map((s,i)=>{const who=slotWho(p,s),apps=(s.apps||[]).filter(()=>!who);
   return `<div class="pslot"><div class="pslot-h">${domDot(s.tag)}<b>${esc(s.tag)}</b>${lvChip(s.lv)}<span class="small" style="margin-left:auto">${who?'已组队：'+esc(person(who).name):apps.length?apps.length+' 人申请':'等待申请'}</span></div>
-   ${apps.map(id=>{const a=PEOPLE[id];return `<div class="appl"><div class="appl-top">${avatar(a.av)}<div class="x"><div class="nm">${esc(a.name)} ${rankPill(rankIn(TAG_D[s.tag],a))}</div><div class="small">${stars(a.credit.rating)} 完成 ${a.credit.done} 次 · 守时 ${a.credit.ontime}%</div></div><button class="mini-btn" data-act="person" data-id="${id}">主页</button></div>
+   ${apps.map(id=>{const a=PEOPLE[id];return `<div class="appl"><div class="appl-top">${avatar(a.av)}<div class="x"><div class="nm">${esc(a.name)} ${rankPill(rankIn(TAG_D[s.tag],a))}</div><div class="small">${stars(a.credit.rating)} 完成 ${a.credit.done} 次 · 守时 ${a.credit.ontime}%</div></div><button class="mini-btn" data-act="person" data-id="${id}" data-ctx="${ctxOf(s.tag)}">主页</button></div>
     <div class="btn-row"><button class="btn btn-sky" data-act="accept" data-pid="${p.id}" data-si="${i}" data-who="${id}">同意组队</button></div></div>`}).join('')}</div>`}).join('');
  return `<div class="ccol"><div class="ccol-h"><svg viewBox="-34 -34 68 60" class="mini-isle" aria-hidden="true">${islandArt({id:'pc'+p.id,x:0,y:0,r:22,seed:p.seed,shape:SCEN[p.scen].shape})}</svg><div class="x"><div class="t">${esc(p.title)}</div><div class="s">${SCEN[p.scen].n} · 截止 ${dl(p)} · <span class="status ${st==='待审核'?'s-wait':st==='招募中'?'s-open':''}">${st==='待审核'?'审核中':st}</span></div></div></div>
   ${st==='已退回'?`<div class="notice warn"><b>运营退回：</b>${esc(p.reject.reason)}${p.reject.note?'。'+esc(p.reject.note):''}</div><div class="acts"><button class="mini-btn hi" data-act="resubmit" data-id="${p.id}">修改好了，重新提交</button></div>`
@@ -2118,7 +2126,7 @@ function openArticle(id){const a=ops().articles.find(x=>x.id===id);if(!a)return;
 function viewMe(){const u=S.user,me=meAsPerson(),st=stats(),rk=rankOf(st.pts),dom=mainDom(me),both=u.arch.musician&&u.arch.crew;
  const tab=ui.archTab&&u.arch[ui.archTab]?ui.archTab:u.main;const sh=shellStats(),qs=weekQuests(),ms=earned(),cr=myCredit();
  return `<div class="id-switch" role="tablist" aria-label="当前身份"><span class="small">当前身份</span>${['musician','crew'].map(k=>`<button data-act="idSwitch" data-val="${k}" aria-selected="${u.main===k}">${k==='musician'?'音乐人':'幕后人'}${u.arch[k]?'':' <small>＋创建</small>'}</button>`).join('')}</div>
-  <div class="prof-head big">${meAv(true)}<div class="x"><h1>${esc(u.name)}</h1><div class="pills">${rolePill(u.main)}${rankPill(rankIn(dom))}${certList().map(d=>`<span class="cert">认证 · ${DM[d].n}</span>`).join('')}</div>
+  <div class="prof-head big">${meAv(true)}<div class="x"><h1>${esc(u.name)}</h1><div class="pills">${rolePills(u)}${rankPill(rankIn(dom))}${certList().map(d=>`<span class="cert">认证 · ${DM[d].n}</span>`).join('')}</div>
   <p class="small">${esc(placeName(u.city))}${u.remote?' · 接受远程':''}</p></div><button class="mini-btn" data-act="edit">编辑资料</button></div>
   <p class="bio">${esc(u.bio)||'<span class="small">还没写一句话介绍。</span>'}</p>
   <div class="credit"><div class="credit-h"><b>合作信用</b><span class="small">发起人选人时看到的就是这张卡</span></div>
@@ -2177,7 +2185,7 @@ function miniRoute(p){const n=STAGES.length,W=320,x=i=>18+i*(W-36)/(n-1);
 function openProject(id,si){const p=findP(id);if(!p)return;const o=ownerOf(p),sc=SCEN[p.scen],st=pStatus(p),mine=isMine(p);track('views');
  openSheet(`${head(sc.n+(p.official?' · 官方任务':''))}<div class="isle-hero">${isleHero(p)}</div>
   <h2 style="margin-top:12px">${esc(p.title)}</h2>
-  <button class="mrow" data-act="person" data-id="${p.owner}" ${mine?'disabled':''}>${avatar(o.av)}<div class="x"><div class="nm">${esc(o.name)} ${o.official?'<span class="official">官方</span>':rolePill(o.main)}</div>
+  <button class="mrow" data-act="person" data-id="${p.owner}" ${mine?'disabled':''}>${avatar(o.av)}<div class="x"><div class="nm">${esc(o.name)} ${o.official?'<span class="official">官方</span>':rolePills(o)}</div>
    <div class="bio">${o.official?'幕后蜂巢运营团队':`${stars(o.credit.rating)} 完成 ${o.credit.done} 次 · 守时 ${o.credit.ontime}%`}</div></div>${mine?'':'<span class="go">主页</span>'}</button>
   <dl class="kv"><div><dt>截止</dt><dd>${dl(p)}</dd></div><div><dt>地点</dt><dd>${cityName(p.city)}${p.remote?' · 可远程':''}</dd></div></dl>${miniRoute(p)}
   <p style="margin-top:14px;font-size:14px">${esc(p.sum)}</p>
@@ -2187,7 +2195,7 @@ function openProject(id,si){const p=findP(id);if(!p)return;const o=ownerOf(p),sc
  if(si!==undefined)setTimeout(()=>{const el=$('#sheet .slot.hl');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},350)}
 function slotRow(p,s,i,hl){const who=slotWho(p,s),mine=isMine(p),c=myCollab(p.id,i),m=matchScore(p,s),rk=rankIn(TAG_D[s.tag]),over=s.lv>RANK_MAX[rk];
  let act='';
- if(who)act=`<span class="small">已组队：${esc(person(who).name)}</span>`;
+ if(who)act=PEOPLE[who]&&!PEOPLE[who].official?`<button class="link small" data-act="person" data-id="${who}" data-ctx="${ctxOf(s.tag)}">已组队：${esc(person(who).name)} ›</button>`:`<span class="small">已组队：${esc(person(who).name)}</span>`;
  else if(mine)act=`<span class="small">${(s.apps||[]).length?(s.apps.length+' 人申请，去“合作”里处理'):'等待申请'}</span>`;
  else if(c)act=`<span class="small">你已申请</span>`;
  else if(p.done)act='';
@@ -2244,11 +2252,11 @@ function celebrate(ids,avs=[]){if(!ids.length&&!avs.length)return;if(ui.ops||doc
   ${avs.length?`<div class="celebrate-row">${avs.map(id=>avatar(id,'style="width:48px;height:48px"')).join('')}</div><p>解锁了新形象：${avs.map(id=>esc(AVM[id].n)).join('、')}</p>`:''}<button class="btn" data-act="closeCelebrate">收下</button></div>`;document.body.appendChild(el)}
 
 /* ---------- others' profile ---------- */
-function openProfile(id){const pp=PEOPLE[id];if(!pp)return;track('views');const both=pp.arch.musician&&pp.arch.crew;const t=ui.pTab&&pp.arch[ui.pTab]?ui.pTab:pp.main;const d=mainDom(pp);
- openSheet(`${head('岛民主页')}<div class="prof-head">${avatar(pp.av)}<div class="x"><h2>${esc(pp.name)}</h2><div class="pills">${pp.official?'<span class="official">官方</span>':rolePill(pp.main)+rankPill(rankIn(d,pp))}${(pp.cert||[]).map(x=>`<span class="cert">认证 · ${DM[x].n}</span>`).join('')}</div><p class="small">${placeName(pp.city)}${pp.remote?' · 接受远程':''}</p></div></div>
+function openProfile(id,ctx){const pp=PEOPLE[id];if(!pp)return;track('views');const both=pp.arch.musician&&pp.arch.crew;if(ctx!==undefined)ui.pCtx=ctx||null;const cx=ui.pCtx&&pp.arch[ui.pCtx]?ui.pCtx:null;const t=ui.pTab&&pp.arch[ui.pTab]?ui.pTab:(cx||pp.main);const d=mainDom(pp);
+ openSheet(`${head('岛民主页')}<div class="prof-head">${avatar(pp.av)}<div class="x"><h2>${esc(pp.name)}</h2><div class="pills">${pp.official?'<span class="official">官方</span>':rolePills(pp)+rankPill(rankIn(d,pp))}${(pp.cert||[]).map(x=>`<span class="cert">认证 · ${DM[x].n}</span>`).join('')}</div><p class="small">${placeName(pp.city)}${pp.remote?' · 接受远程':''}</p></div></div>
   <p class="bio">${esc(pp.bio)}</p>
   ${pp.official?'':`<div class="credit"><dl class="credit-g"><div><dt>完成合作</dt><dd>${pp.credit.done}</dd></div><div><dt>平均评分</dt><dd>${pp.credit.done?pp.credit.rating:'—'}</dd></div><div><dt>守时率</dt><dd>${pp.credit.done?pp.credit.ontime+'%':'—'}</dd></div><div><dt>愿意再合作</dt><dd>${pp.credit.done?pp.credit.again+'%':'—'}</dd></div></dl></div>`}
-  ${both?`<div class="seg" style="margin-top:16px"><button data-act="pTab" data-val="musician" data-id="${id}" aria-selected="${t==='musician'}">音乐人资料卡</button><button data-act="pTab" data-val="crew" data-id="${id}" aria-selected="${t==='crew'}">幕后人资料卡</button></div>`:`<h4>${pp.main==='musician'?'音乐人资料卡':'幕后人资料卡'}</h4>`}
+  ${both?`<div class="seg" style="margin-top:16px"><button data-act="pTab" data-val="musician" data-id="${id}" aria-selected="${t==='musician'}">音乐人资料卡</button><button data-act="pTab" data-val="crew" data-id="${id}" aria-selected="${t==='crew'}">幕后人资料卡</button></div>${cx&&cx!==pp.main&&!ui.pTab?`<p class="ctx-hint"><i></i>你是从${cx==='crew'?'幕后':'音乐'}舱位点进来的，先给你看 TA 的${cx==='crew'?'幕后人':'音乐人'}资料卡</p>`:''}`:`<h4>${pp.main==='musician'?'音乐人资料卡':'幕后人资料卡'}</h4>`}
   ${archView(pp.arch[t],t,pp)}
   ${pp.works.length?`<h4>作品集</h4><div class="works">${pp.works.map((w,i)=>workCard(w,i,false,id)).join('')}</div>`:''}
   ${pp.reviews.length?`<h4>收到的评价</h4>${pp.reviews.map(([f,tx,n])=>`<blockquote>${stars(n)} ${esc(tx)}<cite>— ${esc(PEOPLE[f].name)}</cite></blockquote>`).join('')}`:''}
@@ -2414,7 +2422,7 @@ function openBoard(){const role=S.user.main,me=stats().pts;const wk=ui.lb==='wee
  rows.push(['me',S.user.name,S.user.av,wk?Math.min(me,me):me]);rows.sort((a,b)=>b[3]-a[3]);
  openSheet(`${head('灯塔榜')}<h2>灯塔榜 · 排行榜</h2><p class="lead">只和${role==='musician'?'音乐人':'幕后人'}比，按成长值排名。</p>
   <div class="seg"><button data-act="lb" data-val="week" aria-selected="${wk}">本周</button><button data-act="lb" data-val="total" aria-selected="${!wk}">总榜</button></div>
-  <div style="margin-top:10px">${rows.map((r,i)=>`<div class="rank-row ${r[0]==='me'?'me':''}"><span class="no">${i+1}</span>${r[0]==='me'?meAv():avatar(r[2])}<div><div class="nm">${esc(r[1])}${r[0]==='me'?' <span class="mine-tag">我</span>':''}</div></div><span class="pts">${r[3]}</span></div>`).join('')}</div>
+  <div style="margin-top:10px">${rows.map((r,i)=>{const me=r[0]==='me',tg=me?'div':'button';return `<${tg} class="rank-row ${me?'me':'rr-btn'}" ${me?'':`data-act="person" data-id="${r[0]}" data-ctx="${role}"`}><span class="no">${i+1}</span>${me?meAv():avatar(r[2])}<div><div class="nm">${esc(r[1])}${me?' <span class="mine-tag">我</span>':''}</div></div><span class="pts">${r[3]}</span></${tg}>`}).join('')}</div>
   <p class="small" style="margin-top:12px">本周榜每周一清零，新人也有机会上榜。</p>`)}
 
 /* ---------- messages ---------- */
@@ -2426,9 +2434,9 @@ function seedTeam(c){const p=findP(c.pid),s=p.slots[c.si],th=threadOf(c.partner)
 function threadOf(id){return S.msgs[id]||(S.msgs[id]={items:[],unread:false})}
 function openThread(id){const p=person(id),th=threadOf(id);th.unread=false;save();
  const draft=th.items.length?'':`你好，我是${S.user.name}，${S.user.main==='musician'?'音乐人':'幕后人'}。看了你的主页，想和你聊聊合作的可能。`;
- openSheet(`${head('私信')}<div class="prof-head">${avatar(p.av)}<div class="x"><b>${esc(p.name)}</b><p class="small">私信内容会作为合作反馈的证据保存</p></div></div>
+ openSheet(`<div class="thread-in">${head('私信')}<div class="prof-head">${avatar(p.av)}<div class="x"><b>${esc(p.name)}</b><p class="small">私信内容会作为合作反馈的证据保存</p></div></div>
   <div class="thread">${th.items.map(m=>m.from==='sys'?`<div class="sysmsg">${esc(m.text)}</div>`:`<div class="bub ${m.from==='me'?'mine':''}">${m.from==='me'?meAv():avatar(p.av)}<div><div class="btxt">${esc(m.text)}</div><div class="btime">${fmtDay(m.at)}</div></div></div>`).join('')||'<p class="small">还没有消息。下面已经帮你写好了开头，改两句就能发。</p>'}</div>
-  <div class="qrs">${QUICK.map(q=>`<button class="chip mini" data-act="qr">${q}</button>`).join('')}</div><div class="composer"><textarea id="mtext" aria-label="消息">${esc(draft)}</textarea><button class="btn" data-act="send" data-id="${id}">发送</button></div>`);const t=$('#sheet');t.scrollTop=t.scrollHeight}
+  <div class="qrs">${QUICK.map(q=>`<button class="chip mini" data-act="qr">${q}</button>`).join('')}</div><div class="composer"><textarea id="mtext" aria-label="消息">${esc(draft)}</textarea><button class="btn" data-act="send" data-id="${id}">发送</button></div></div>`);const t=$('#sheet');t.scrollTop=t.scrollHeight}
 function openMsgs(){const ts=Object.entries(S.msgs).filter(([,t])=>t.items.length);openSheet(`${head('消息')}<h2>消息</h2>${ts.length?ts.map(([id,t])=>{const p=person(id);return `<button class="mrow" data-act="msg" data-id="${id}">${avatar(p.av)}<div class="x"><div class="nm">${esc(p.name)}${t.unread?'<span class="udot"></span>':''}</div><div class="bio">${esc(t.items[t.items.length-1].text)}</div></div></button>`}).join(''):'<p class="small">在任何人的主页点“一键建联”，就能开始聊天。</p>'}`)}
 
 /* ---------- certification ---------- */
@@ -2624,7 +2632,7 @@ const H={
  doApply(){doApply()},
  pollen(t){openPollen(t.dataset.pid,+t.dataset.si)},doPollen(){doPollen()},pollenList(){openPollenList()},
  beeOk(t){const b=S.pollen.find(x=>x.id===t.dataset.id);b.stage=2;save();openPollenList();toast('组队成功，你是这次的小蜜蜂。贝壳 +20，成长值 +15');checkMedals()},
- person(t){ui.pTab=null;openProfile(t.dataset.id)},pTab(t){ui.pTab=t.dataset.val;openProfile(t.dataset.id)},
+ person(t){ui.pTab=null;openProfile(t.dataset.id,t.dataset.ctx||null)},pTab(t){ui.pTab=t.dataset.val;openProfile(t.dataset.id)},
  msg(t){openThread(t.dataset.id)},msgs(){openMsgs()},
  qr(t){const m=$('#mtext');if(m){m.value=t.textContent;m.focus()}},
  hello(t){t.closest('.celebrate-layer').remove();openThread(t.dataset.id)},
@@ -2698,7 +2706,7 @@ const H={
   const isNew=!S.user.arch[kind];S.user.arch[kind]=v;ui.archEdit=null;save();closeSheet();if(ui.pendingSwitch===kind){ui.pendingSwitch=null;switchTo(kind);toast('资料卡已创建，可以在编辑资料里换形象、写介绍');checkMedals();return}render();toast(isNew?'资料卡已创建':'资料卡已更新');checkMedals()},
  idSwitch(t){const k=t.dataset.val,u=S.user;if(k===u.main)return;if(!u.arch[k]){ui.pendingSwitch=k;openArchSheet(k);return}switchTo(k);toast('已切换为'+(k==='musician'?'音乐人':'幕后人')+'身份')},
  settings(){openSettings()},
- askMain(){const o=S.user.main==='musician'?'幕后人':'音乐人';$('#mainConfirm').innerHTML=`<div class="confirm"><p>改为「${o}」后，主页版式、可选形象和灯塔榜分组都会跟着变，30 天内不能再改。你的两份档案都会保留。</p><div class="btn-row"><button class="btn btn-line" data-act="settings">取消</button><button class="btn" data-act="doMain">确认修改</button></div></div>`},
+ askMain(){const o=S.user.main==='musician'?'幕后人':'音乐人';$('#mainConfirm').innerHTML=`<div class="confirm"><p>改为「${o}」后，主页版式、可选形象和灯塔榜分组都会跟着变，30 天内不能再改。你的两份档案都会保留，主身份不限制你能申请哪类舱位。</p><div class="btn-row"><button class="btn btn-line" data-act="settings">取消</button><button class="btn" data-act="doMain">确认修改</button></div></div>`},
  doMain(){const u=S.user,o=u.main==='musician'?'crew':'musician';if(!u.arch[o]){closeSheet();openArchSheet(o);toast('先补一份'+(o==='musician'?'音乐人':'幕后')+'档案');return}u.main=o;u.mainAt=Date.now();if(!avSet(o).some(a=>a.id===u.av))u.av=avSet(o)[0].id;save();closeSheet();render();toast('主身份已修改')},
  askReset(){$('#resetConfirm').innerHTML=`<div class="confirm"><p>会清空这台设备上的所有演示记录。</p><div class="btn-row"><button class="btn btn-line" data-act="settings">取消</button><button class="btn" data-act="doReset">确认重置</button></div></div>`},
  doReset(){try{localStorage.removeItem(KEY)}catch(e){}try{IDB.clear()}catch(e){}S=fresh();ui=Object.assign(ui,{tab:'map',step:0,draft:freshDraft()});closeSheet();render()},
