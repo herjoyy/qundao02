@@ -395,21 +395,21 @@ button.cd:active b{transform:scale(.86)}
 .mdot{position:absolute;top:4px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid var(--paper)}
 
 body.ops-on{overflow:hidden}
-body.ops-mode #app,body.ops-mode #sheetWrap{display:none}body.ops-mode{background:#F5F7F6}
-.ops-live{display:flex;align-items:center;gap:8px;font-size:12px;color:#9FD3C1;padding:10px}
+body.ops-mode #app,body.ops-mode #sheetWrap{display:none}body.ops-mode{background:#F3F8F6}
+.ops-live{display:flex;align-items:center;gap:8px;font-size:12px;color:#137A62;padding:10px}
 .ops-live i{width:8px;height:8px;border-radius:50%;background:#54BE98;box-shadow:0 0 0 0 rgba(84,190,152,.6);animation:live 1.8s infinite}
 @keyframes live{70%{box-shadow:0 0 0 8px rgba(84,190,152,0)}100%{box-shadow:0 0 0 0 rgba(84,190,152,0)}}
-#ops{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:220px 1fr;background:#F5F7F6;color:var(--ink);font-family:var(--sans)}
-.ops-nav{background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:18px 12px;gap:6px;overflow-y:auto}
-.ops-brand{padding:4px 10px 16px;display:flex;flex-direction:column;gap:2px}.ops-brand b{font-size:17px}.ops-brand span{font-size:12px;color:#9FD3C1}
+#ops{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:220px 1fr;background:radial-gradient(70% 40% at 100% 0%,#E5F6F0,transparent 60%),radial-gradient(60% 40% at 0% 100%,#FCE6EB,transparent 60%),#F3F8F6;color:var(--ink);font-family:var(--sans);color-scheme:light}
+.ops-nav{background:#fff;color:#151515;border-right:1px solid #DCE5E2;display:flex;flex-direction:column;padding:18px 12px;gap:6px;overflow-y:auto}
+.ops-brand{padding:4px 10px 16px;display:flex;flex-direction:column;gap:2px}.ops-brand b{font-size:17px}.ops-brand span{font-size:12px;color:#137A62}
 .ops-nav nav{display:flex;flex-direction:column;gap:2px;flex:1}
-.ops-nav nav button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;color:#cfd6d3;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;cursor:pointer}
-.ops-nav nav button:hover{background:rgba(255,255,255,.07);color:#fff}
-.ops-nav nav button[aria-current="true"]{background:#fff;color:var(--ink);font-weight:700}
+.ops-nav nav button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;color:#66727A;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.ops-nav nav button:hover{background:#E5F6F0;color:#151515}
+.ops-nav nav button[aria-current="true"]{background:#BDEBDC;color:#151515;font-weight:700}
 .ops-nav nav i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
-.ops-me{display:flex;gap:10px;align-items:center;padding:12px 10px;border-top:1px solid rgba(255,255,255,.12)}.ops-me .av{width:34px;height:34px}.ops-me b{font-size:13px;display:block}.ops-me small{font-size:11px;color:#9aa3a0}
-.ops-exit{background:rgba(255,255,255,.1);border:0;color:#fff;font:inherit;font-size:13px;padding:10px;border-radius:10px;cursor:pointer}.ops-exit:hover{background:rgba(255,255,255,.18)}
-.ops-main{overflow-y:auto;padding:26px 32px 60px}
+.ops-me{display:flex;gap:10px;align-items:center;padding:12px 10px;border-top:1px solid #DCE5E2}.ops-me .av{width:34px;height:34px}.ops-me b{font-size:13px;display:block}.ops-me small{font-size:11px;color:#66727A}
+.ops-exit{background:#F3F8F6;border:0;color:#151515;font:inherit;font-size:13px;padding:10px;border-radius:10px;cursor:pointer}.ops-exit:hover{background:#E5F6F0}
+.ops-main{overflow-y:auto;padding:26px 32px 96px}
 .ops-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.ops-h h1{font-size:24px;margin:0}.ops-h p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .ops-sync{flex:none;font-size:12px;color:#137A62;background:#DDF3EA;border-radius:99px;padding:5px 10px}
 .ops-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
@@ -448,12 +448,17 @@ body.ops-mode #app,body.ops-mode #sheetWrap{display:none}body.ops-mode{backgroun
 .ops-sub{font-size:14px;margin:22px 0 6px;color:var(--muted)}
 .ops-add{display:flex;gap:8px;margin-bottom:12px}.ops-add input{width:auto}.ops-add input:first-child{flex:0 0 140px}.ops-add .grow{flex:1}
 .ops-empty{background:#fff;border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted);font-size:13.5px}
+.ops-undo{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;display:flex;align-items:center;gap:14px;background:#151515;color:#fff;border-radius:14px;padding:10px 10px 10px 16px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.ops-undo.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.ops-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ops-undo button{flex:none;background:#BDEBDC;color:#151515;border:0;border-radius:10px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.ops-undo i{flex:none;width:22px;height:22px;position:relative}.ops-undo i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #555;border-top-color:#BDEBDC;animation:undoSpin 8s linear forwards}
+@keyframes undoSpin{to{transform:rotate(1080deg);border-color:#555}}
+.ops-row .ops-btn{flex:none}.ops-redo{display:flex;gap:8px;align-items:center}
 .ops-photo .big-ph{width:72px;height:72px;overflow:hidden}.ops-photo img{width:100%;height:100%;object-fit:cover}
 .notice.warn{background:#FFF4E5;border:1px solid #F3D19B;margin-top:10px}
 .col-t{display:block;font-size:13.5px;line-height:1.4;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .col-card:not(.ph){border-style:solid}
 .article p{font-size:15px;line-height:1.8;margin:0 0 12px}
-@media (max-width:820px){#ops{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ops-nav{flex-direction:row;align-items:center;padding:10px;overflow-x:auto;gap:8px}.ops-brand,.ops-me{display:none}.ops-nav nav{flex-direction:row;flex:none}.ops-nav nav button{white-space:nowrap;padding:8px 10px;gap:6px}.ops-exit{white-space:nowrap;order:-1}
+@media (max-width:820px){#ops{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ops-nav{flex-direction:row;align-items:center;padding:10px;overflow-x:auto;gap:8px;border-right:0;border-bottom:1px solid #DCE5E2}.ops-live{display:none}.ops-brand,.ops-me{display:none}.ops-nav nav{flex-direction:row;flex:none}.ops-nav nav button{white-space:nowrap;padding:8px 10px;gap:6px}.ops-exit{white-space:nowrap;order:-1}
  .ops-main{padding:16px}.ops-cards{grid-template-columns:repeat(2,1fr)}.ops-grid2{grid-template-columns:1fr}.ops-h{flex-direction:column}.ops-t{font-size:12px}.ops-f2{grid-template-columns:1fr}}
 .photo-row{display:flex;gap:14px;align-items:center;margin-top:8px}
 .photo-row .av{width:64px;height:64px}
@@ -725,6 +730,7 @@ svg.shell{width:15px;height:15px;vertical-align:-3px;margin-right:2px;display:in
 .q{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .q:last-child{border-bottom:0}
 .qc{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff}
+.q.qlink{cursor:pointer;border-radius:10px;transition:background .15s,transform .12s}.q.qlink:hover{background:var(--mintSoft)}.q.qlink:active{transform:scale(.985);background:var(--mintSoft)}.q-go{flex:none;color:var(--muted);font-size:18px;line-height:1;margin-left:-2px;transition:transform .15s}.q.qlink:hover .q-go{transform:translateX(3px);color:var(--ink)}
 .q.claimed .qc{background:var(--ink);border-color:var(--ink)}
 .q.claimed .qn{opacity:.55}
 .qn{flex:1;min-width:0;font-size:13.5px}
@@ -1670,7 +1676,7 @@ function stats(){
  const works=S.works.length,posted=S.posted.length,guides=Object.values(S.guides||{}).filter(Boolean).length;
  const doneXp=doneC.reduce((a,c)=>a+Math.round(60*(.5+((c.got||{}).avg||5)/10)),0);
  const nb=Object.values(S.newbie).filter(Boolean).length;
- const pts=10+(u&&u.bio?5:0)+Math.min(works,10)*5+apps*5+posted*10+teamed*20+doneXp+bees*15+nb*5;
+ const pts=10+(u&&u.bio?5:0)+Math.min(works,10)*5+apps*5+posted*10+teamed*20+doneXp+bees*15+nb*5+Object.keys(S.read||{}).length*5;
  return{apps,teamed,done,remoteDone,domains,bees,maxBond,works,posted,guides,pts}}
 function rankOf(p){let i=0;RANKS.forEach((r,k)=>{if(p>=r[0])i=k});return{idx:i,title:RANKS[i][1],min:RANKS[i][0],next:RANKS[i+1]||null}}
 function earned(){const st=stats();return MEDALS.filter(m=>m.test(st,S.user)).map(m=>m.id)}
@@ -2036,7 +2042,7 @@ function opsHome(){const q=opsQ(),o=ops(),cards=[['proj','待审核项目',q.pro
  if(q.book)todo.push([2,'book',`${q.book} 个学院预约等待联系`]);if(q.cert)todo.push([2,'cert',`${q.cert} 份认证申请等待审核`]);if(q.photo)todo.push([3,'users','有 1 张新头像照片等待审核']);
  todo.sort((a,b)=>a[0]-b[0]);
  const done=S.collabs.filter(c=>c.stage>=2).length,rev=S.collabs.filter(c=>c.stage>=2&&c.mine).length,posted=S.posted.filter(p=>!p.status).length+o.extraP.filter(p=>!p.status).length,teams=S.collabs.filter(c=>c.stage>=1).length;
- const kpi=[['已上线项目',P.length+posted,null],['组队次数',teams,null],['完成合作',done,10],['互评率',done?Math.round(rev/done*100)+'%':'—',null]];
+ const kpi=[['已上线项目',P.length+posted,null],['组队次数',teams,null],['完成合作',done,5],['互评率',done?Math.round(rev/done*100)+'%':'—',null]];
  return `${opsH('工作台',`${new Date().getMonth()+1}月${new Date().getDate()}日 · 按紧急程度排好了今天要处理的事`)}
   <div class="ops-cards">${cards.map(([k,n,v,c])=>`<button class="ops-card" data-act="opsTab" data-val="${k}" style="--c:${c}"><small>${n}</small><b>${v}</b><span>${v?'去处理 ›':'已清空'}</span></button>`).join('')}</div>
   <div class="ops-grid2"><section class="ops-panel"><h3>今日待办</h3>${todo.length?todo.map(([lv,k,tx])=>`<button class="ops-todo" data-act="opsTab" data-val="${k}"><i class="lv${lv}"></i><span>${tx}</span><em>›</em></button>`).join(''):opsEmpty('今天的事都处理完了')}</section>
@@ -2051,7 +2057,7 @@ function projCard(p){const own=PEOPLE[p.owner]||meAsPerson(),risk=[];p.slots.for
   :`<div class="ops-acts"><button class="ops-btn line" data-act="opsOpen" data-id="${p.id}">退回修改</button><button class="ops-btn" data-act="opsApprove" data-id="${p.id}">通过，上地图</button></div>`}</article>`}
 function opsProj(){const q=opsQ(),o=ops(),done=S.posted.filter(p=>p.revAt).concat(o.extraP.filter(p=>p.revAt)).sort((a,b)=>b.revAt-a.revAt).slice(0,5);
  return `${opsH('项目审核','通过后项目岛会出现在地图上；退回会把原因发给发起人')}${q.proj.length?q.proj.map(projCard).join(''):opsEmpty('没有待审核的项目。可以回到用户端发布一个项目试试')}
-  ${done.length?`<h3 class="ops-sub">最近处理</h3>${done.map(p=>`<div class="ops-row"><b>${esc(p.short)}</b><span>${p.status==='已退回'?'已退回 · '+esc(p.reject.reason):'已通过'}</span><small>${since(p.revAt)}</small></div>`).join('')}`:''}`}
+  ${done.length?`<h3 class="ops-sub">最近处理</h3>${done.map(p=>`<div class="ops-row"><div><b>${esc(p.short)}</b><small>${p.status==='已退回'?'已退回 · '+esc(p.reject.reason):'已通过'} · ${since(p.revAt)}</small></div><button class="ops-btn sm line" data-act="opsReProj" data-id="${p.id}">修改结果</button></div>`).join('')}`:''}`}
 function findAnyP(id){return S.posted.find(x=>x.id===id)||ops().extraP.find(x=>x.id===id)}
 function opsFb(){const o=ops(),mine=S.collabs.filter(c=>c.fb&&c.fb.status!=='agreed'),open=ui.opsOpen;
  const card=(key,title,a,b,f,status,waitAt)=>{const left=48-Math.round((Date.now()-(waitAt||Date.now()))/3600e3);
@@ -2061,23 +2067,25 @@ function opsFb(){const o=ops(),mine=S.collabs.filter(c=>c.fb&&c.fb.status!=='agr
    ${status!=='waiting'?`<li class="${status==='review'?'now':''}"><b>平台判定</b><span>${status==='closed'?esc(f.result):'查看证据和平台内的私信记录后给出结果'}</span></li>`:''}</ol>
    ${status==='waiting'?`<div class="ops-acts"><button class="ops-btn line" data-act="opsFbEsc" data-id="${key}">已超时，平台介入</button></div>`
    :status==='review'?(open===key?`<div class="ops-form"><b>判定结果</b><div class="chips">${['支持反馈方的诉求','不支持，维持原约定','双方各退一步'].map(r=>`<label class="chip"><input type="radio" name="fr" value="${r}" hidden onchange="this.closest('.chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.contains(this)))">${r}</label>`).join('')}</div><textarea id="frNote" placeholder="写给双方的说明，会发到双方的消息里"></textarea><label class="toggle"><input type="checkbox" id="frCredit" checked> 记入信用记录（不公开细节）</label><div class="ops-acts"><button class="ops-btn line" data-act="opsOpen" data-id="">取消</button><button class="ops-btn" data-act="opsFbRule" data-id="${key}">发送判定</button></div></div>`
-     :`<div class="ops-acts"><button class="ops-btn" data-act="opsOpen" data-id="${key}">给出判定</button></div>`):''}</article>`};
+     :`<div class="ops-acts"><button class="ops-btn" data-act="opsOpen" data-id="${key}">给出判定</button></div>`):status==='closed'?`<div class="ops-acts"><button class="ops-btn line" data-act="opsReFb" data-id="${key}">修改判定</button></div>`:''}</article>`};
  const list=mine.map(c=>{const p=findP(c.pid),o2=person(c.partner);return card(c.id,`${esc(p.short)} · ${esc(p.slots[c.si].tag)}`,S.user.name+'（你）',o2.name,c.fb,c.fb.status,c.fb.at)})
   .concat(o.cases.map(k=>card(k.id,esc(k.proj),PEOPLE[k.a].name,PEOPLE[k.b].name,{opt:k.opt,want:k.want,desc:k.desc,result:k.result},k.status,k.at)));
  return `${opsH('合作反馈','对方 48 小时内没回应或协商不成，由平台判定；结果会发给双方并记入信用')}${list.length?list.join(''):opsEmpty('没有进行中的反馈')}`}
 function opsMid(){const o=ops(),cs=S.collabs.filter(c=>c.mid==='issue');
  return `${opsH('中期问题','中期确认里选了“有点问题”的合作。早点问一句，能避免合作烂尾')}${cs.length?cs.map(c=>{const p=findP(c.pid),st=o.midDone[c.id];return `<article class="ops-item"><div class="ops-item-h">${meAv()}<div class="x"><b>${esc(S.user.name)} · ${esc(p.short)}</b><small>${esc(p.slots[c.si].tag)} · 搭档 ${esc(person(c.partner).name)}</small></div><span class="ops-pill ${st==='solved'?'closed':st?'waiting':'review'}">${st==='solved'?'已解决':st?'已联系':'待跟进'}</span></div>
-  <div class="ops-acts">${st?'':`<button class="ops-btn" data-act="opsMidMsg" data-id="${c.id}">发消息关心一下</button>`}${st!=='solved'?`<button class="ops-btn line" data-act="opsMidSolve" data-id="${c.id}">标记已解决</button>`:''}</div></article>`}).join(''):opsEmpty('没有中期问题。在用户端的合作卡片上点“中期确认”，选“有点问题”就会出现在这里')}`}
+  <div class="ops-acts">${st?'':`<button class="ops-btn" data-act="opsMidMsg" data-id="${c.id}">发消息关心一下</button>`}${st!=='solved'?`<button class="ops-btn line" data-act="opsMidSolve" data-id="${c.id}">标记已解决</button>`:`<button class="ops-btn line" data-act="opsReMid" data-id="${c.id}">重新打开</button>`}</div></article>`}).join(''):opsEmpty('没有中期问题。在用户端的合作卡片上点“中期确认”，选“有点问题”就会出现在这里')}`}
 function opsCert(){const o=ops(),mine=Object.entries(S.cert).filter(([,v])=>v==='pending');
  const card=(key,who,av,dom,works,at,isMe)=>`<article class="ops-item"><div class="ops-item-h">${isMe?meAv():avatar(av)}<div class="x"><b>${esc(who)} · 申请「${DM[dom].n}」认证</b><small>作品 ${works} 件 · ${since(at)}提交</small></div></div>
   ${isMe?`<div class="ops-works">${S.works.slice(0,4).map(w=>`<span>${esc(w.title)}</span>`).join('')||'<span>（没有作品）</span>'}</div>`:''}
   ${ui.opsOpen===key?`<div class="ops-form"><b>不通过的原因</b><textarea id="ctNote" placeholder="比如：作品和申请领域不太相关，建议补充现场作品"></textarea><div class="ops-acts"><button class="ops-btn line" data-act="opsOpen" data-id="">取消</button><button class="ops-btn warn" data-act="opsCertNo" data-id="${key}">确认不通过</button></div></div>`
   :`<div class="ops-acts"><button class="ops-btn line" data-act="opsOpen" data-id="${key}">不通过</button><button class="ops-btn" data-act="opsCertOk" data-id="${key}">通过认证</button></div>`}</article>`;
  const list=mine.map(([d])=>card('me:'+d,S.user.name+'（你）',null,d,S.works.length,Date.now(),true)).concat(o.certQ.filter(q=>!q.res).map(q=>card(q.id,PEOPLE[q.who].name,PEOPLE[q.who].av,q.dom,q.works,q.at)));
- return `${opsH('认证审核','第一阶段由幕后蜂巢团队人工审核。通过后用户主页显示认证标识，可以接 L5 舱位')}${list.length?list.join(''):opsEmpty('没有待审核的认证申请')}`}
+ const done=Object.entries(S.cert).filter(([,v])=>v==='ok'||v==='no').map(([d,v])=>['me:'+d,S.user.name+'（你）',d,v]).concat(o.certQ.filter(q=>q.res).map(q=>[q.id,PEOPLE[q.who].name,q.dom,q.res]));
+ return `${opsH('认证审核','第一阶段由幕后蜂巢团队人工审核。通过后用户主页显示认证标识，可以接 L5 舱位')}${list.length?list.join(''):opsEmpty('没有待审核的认证申请')}
+  ${done.length?`<h3 class="ops-sub">已处理</h3>${done.map(([k,n,d,v])=>`<div class="ops-row"><div><b>${esc(n)} · ${DM[d].n}</b><small>${v==='ok'?'已通过':'未通过'}</small></div><button class="ops-btn sm line" data-act="opsReCert" data-id="${k}">修改结果</button></div>`).join('')}`:''}`}
 function opsBook(){const o=ops(),ST={true:'待联系',contacted:'已联系',done:'已完成'};
  const rows=Object.entries(S.booked).filter(([,v])=>v).map(([id,v])=>({key:'me:'+id,who:S.user.name+'（你）',svc:id,st:v===true?'new':v,me:true})).concat(o.bookQ.map(b=>({key:b.id,who:PEOPLE[b.who].name,svc:b.svc,st:b.st,at:b.at})));
- return `${opsH('学院预约','用户点了“预约咨询”。联系后状态会同步给用户，并自动发一条消息')}${rows.length?`<table class="ops-t big"><tr><th>用户</th><th>服务</th><th>状态</th><th></th></tr>${rows.map(r=>{const c=ACAD.find(x=>x.id===r.svc);return `<tr><td>${esc(r.who)}</td><td>${esc(c?c.n:r.svc)}</td><td><span class="ops-pill ${r.st==='new'?'review':r.st==='contacted'?'waiting':'closed'}">${r.st==='new'?'待联系':r.st==='contacted'?'已联系':'已完成'}</span></td><td>${r.st==='new'?`<button class="ops-btn sm" data-act="opsBookSt" data-id="${r.key}" data-val="contacted">标记已联系</button>`:r.st==='contacted'?`<button class="ops-btn sm line" data-act="opsBookSt" data-id="${r.key}" data-val="done">标记已完成</button>`:''}</td></tr>`}).join('')}</table>`:opsEmpty('还没有预约')}`}
+ return `${opsH('学院预约','用户点了“预约咨询”。联系后状态会同步给用户，并自动发一条消息')}${rows.length?`<table class="ops-t big"><tr><th>用户</th><th>服务</th><th>状态</th><th></th></tr>${rows.map(r=>{const c=ACAD.find(x=>x.id===r.svc);return `<tr><td>${esc(r.who)}</td><td>${esc(c?c.n:r.svc)}</td><td><span class="ops-pill ${r.st==='new'?'review':r.st==='contacted'?'waiting':'closed'}">${r.st==='new'?'待联系':r.st==='contacted'?'已联系':'已完成'}</span></td><td>${r.st==='new'?`<button class="ops-btn sm" data-act="opsBookSt" data-id="${r.key}" data-val="contacted">标记已联系</button>`:r.st==='contacted'?`<span class="ops-redo"><button class="ops-btn sm line" data-act="opsBookBack" data-id="${r.key}">退回</button><button class="ops-btn sm line" data-act="opsBookSt" data-id="${r.key}" data-val="done">标记已完成</button></span>`:`<button class="ops-btn sm line" data-act="opsBookBack" data-id="${r.key}">退回上一步</button>`}</td></tr>`}).join('')}</table>`:opsEmpty('还没有预约')}`}
 const ART_CATS=['演出','宣发','发行','求职'];
 function opsContent(){const o=ops(),sub=ui.opsSub||'col';
  const seg=`<div class="ops-seg">${[['col','蜂巢专栏'],['gloss','小词典'],['tips','小贴士']].map(([k,n])=>`<button data-act="opsSub" data-val="${k}" aria-pressed="${sub===k}">${n}</button>`).join('')}</div>`;
@@ -2124,7 +2132,7 @@ function viewMe(){const u=S.user,me=meAsPerson(),st=stats(),rk=rankOf(st.pts),do
   <div class="grow-row"><div class="grow"><div class="small">成长值</div><b>${st.pts}</b><span class="small">${rk.title}${rk.next?` · 再 ${rk.next[0]-st.pts} 升「${rk.next[1]}」`:''}</span><div class="prog"><i style="width:${rk.next?Math.round((st.pts-rk.min)/(rk.next[0]-rk.min)*100):100}%"></i></div></div>
    <button class="grow" data-act="myIsle"><div class="small">贝壳</div><b>${SHELL_SVG}<span class="roll" data-shell="${sh.bal}">${sh.bal}</span></b><span class="small">装扮我的岛</span></button></div>
   <div class="quests"><div class="q-head"><div><b>本周任务</b><span class="small">　每周一刷新</span></div><span class="small">${qs.filter(q=>q.claimed).length} / ${qs.length}</span></div>
-   ${qs.map(q=>`<div class="q ${q.claimed?'claimed':''}"><span class="qc">${q.claimed?'✓':''}</span><div class="qn"><div>${q.n}</div><div class="qbar"><i style="width:${Math.round(q.v/q.goal*100)}%"></i></div></div>${q.claimed?'<span class="small">已领取</span>':q.done?`<button class="mini-btn buy" data-act="claim" data-id="${q.id}">领 ${SHELL_SVG}${q.r}</button>`:`<span class="small">${q.v}/${q.goal}　${SHELL_SVG}${q.r}</span>`}</div>`).join('')}</div>
+   ${qs.map(q=>`<div class="q ${q.claimed?'claimed':'qlink'}" ${q.claimed?'':`role="button" tabindex="0" data-act="${q.done?'claim':'questGo'}" data-id="${q.id}" aria-label="${q.n}，${q.done?'领取奖励':'去完成'}"`}><span class="qc">${q.claimed?'✓':''}</span><div class="qn"><div>${q.n}</div><div class="qbar"><i style="width:${Math.round(q.v/q.goal*100)}%"></i></div></div>${q.claimed?'<span class="small">已领取</span>':q.done?`<button class="mini-btn buy" data-act="claim" data-id="${q.id}">领 ${SHELL_SVG}${q.r}</button>`:`<span class="small">${q.v}/${q.goal}　${SHELL_SVG}${q.r}</span><span class="q-go">›</span>`}</div>`).join('')}</div>
   <div class="sec-title"><h4>勋章 ${ms.length}/${MEDALS.length}</h4></div>
   <div class="medals">${MEDALS.map(m=>`<button class="medal ${ms.includes(m.id)?'':'off'}" data-act="medal" data-id="${m.id}">${badge(m,ms.includes(m.id))}<span>${m.n}</span></button>`).join('')}</div>
   <h4>更多</h4><div class="panel">
@@ -2696,6 +2704,9 @@ const H={
  doReset(){try{localStorage.removeItem(KEY)}catch(e){}try{IDB.clear()}catch(e){}S=fresh();ui=Object.assign(ui,{tab:'map',step:0,draft:freshDraft()});closeSheet();render()},
  contact(){openContact()},cert(){openCert()},
  certApply(t){S.cert[t.dataset.id]='pending';save();openCert();toast('已提交认证申请')},certOk(t){S.cert[t.dataset.id]='ok';save();openCert();render();toast('认证通过')},
+ questGo(t){const id=t.dataset.id,toTab=(tab,msg)=>{ui.tab=tab;closeSheet();render();$('#screen').scrollTop=0;if(msg)setTimeout(()=>toast(msg),250)};
+  ({view3:()=>{openBoard();setTimeout(()=>toast('点榜单上的岛民，看看他们的主页'),300)},drift2:()=>drift(),layer3:()=>{toTab('map');setTimeout(openLayers,300)},msg1:()=>openMsgs(),work1:()=>openUpload(),
+    pollen1:()=>{ui.filt=Object.assign(ui.filt,{dom:'all',tag:null,where:'all',fit:false});toTab('tasks','在舱位卡片上点「传粉」，推荐给合适的朋友')},apply1:()=>{ui.filt=Object.assign(ui.filt,{dom:'all',tag:null,where:'all',fit:S.fitOnly});toTab('tasks','挑一个合适的舱位，点进去就能申请')},post1:()=>openPost()}[id]||(()=>{}))()},
  board(){openBoard()},lb(t){ui.lb=t.dataset.val;openBoard()},
  upload(){openUpload()},upKind(t){ui.up.kind=t.dataset.val;ui.up.title=$('#upT').value;ui.up.desc=$('#upD').value;renderUpload()},
  upFile(t){ui.up.file=t.files[0]||null;$('#upName').textContent=ui.up.file?ui.up.file.name:'选择文件（选填）';if(ui.up.file&&!$('#upT').value)$('#upT').value=ui.up.file.name.replace(/\.[^.]+$/,'')},
@@ -2752,12 +2763,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const c=document.qu
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 function render(){S.user?renderApp():renderLogin()}
 /* 运营后台是单独的页面（ops.html），和小程序共用同一份数据；任一端改动后，另一端自动同步 */
-function bootOps(){document.body.classList.add('ops-mode','ops-on');document.title='群岛榜单 · 运营后台';ui.ops=true;const h=(location.hash||'').slice(1);ui.opsTab=OPS_TABS.some(t=>t[0]===h)?h:'home';renderOps()}
+/* 运营后台：撤销 + 修改 */
+const OPS_NOUNDO=new Set(['opsTab','opsSub','opsOpen','opsEnter','opsGo','opsExit','opsArtSample','opsUndo']);
+Object.keys(H).filter(k=>k.startsWith('ops')&&!OPS_NOUNDO.has(k)).forEach(k=>{const f=H[k];H[k]=function(t){const snap=JSON.stringify(S),n0=(S.ops&&S.ops.log||[]).length;const r=f.apply(this,arguments);const after=JSON.stringify(S);if(after!==snap&&ui.ops){const l=ops().log,what=l.length>n0?l[0].what:'刚才的操作';ui.opsUndo={snap,what};showUndo(what)}return r}});
+function showUndo(what){let el=$('#opsUndo');if(!el){el=document.createElement('div');el.id='opsUndo';el.className='ops-undo';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.innerHTML=`<i></i><span>已完成：${esc(what)}</span><button data-act="opsUndo">撤销</button>`;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(showUndo._t);showUndo._t=setTimeout(()=>{el.classList.remove('show');ui.opsUndo=null},8000)}
+H.opsUndo=function(){const u=ui.opsUndo;if(!u)return;S=Object.assign(fresh(),JSON.parse(u.snap));opsLog(`撤销：${u.what}`);ui.opsUndo=null;ui.opsOpen=null;save();renderOps();const el=$('#opsUndo');el&&el.classList.remove('show');toast('已撤销，发给用户的通知也一起撤回了')};
+Object.assign(H,{
+ opsReProj(t){const p=findAnyP(t.dataset.id);const was=p.status;p.status='待审核';p.submitted=Date.now();delete p.revAt;delete p.reject;
+  if(p.owner===ME_ID)sendOps(was==='已退回'?`更正一下：你的项目「${p.short}」之前的退回是我们弄错了，现在重新审核，很快给你结果。`:`你的项目「${p.short}」需要再确认一下，暂时从地图上收回，很快给你结果。`);
+  opsLog(`重新审核项目「${p.title}」（原结果：${was==='已退回'?'退回':'通过'}）`);save();renderOps();toast('已放回待审核列表')},
+ opsReFb(t){const id=t.dataset.id,c=S.collabs.find(x=>x.id===id);if(c){c.fb.status='review';delete c.fb.result;sendOps(`关于「${findP(c.pid).short}」的合作反馈，之前的判定需要更正，平台会重新给出结果，给你添麻烦了。`)}else{const k=ops().cases.find(x=>x.id===id);k.status='review';delete k.result}
+  opsLog('合作反馈：撤回判定，重新处理');save();renderOps();toast('已改回“需要平台判定”')},
+ opsReMid(t){delete ops().midDone[t.dataset.id];opsLog('中期问题：重新打开');save();renderOps()},
+ opsReCert(t){const k=t.dataset.id;if(k.startsWith('me:')){const d=k.slice(3),was=S.cert[d];S.cert[d]='pending';if(S.certNote)delete S.certNote[d];sendOps(was==='ok'?`你的「${DM[d].n}」认证需要重新确认一下，认证标识暂时收回，很快给你结果。`:`更正一下：你的「${DM[d].n}」认证之前的结果有误，现在重新审核。`);opsLog(`重新审核认证：${S.user.name} · ${DM[d].n}`)}else{const q=ops().certQ.find(x=>x.id===k);delete q.res;opsLog(`重新审核认证：${PEOPLE[q.who].name}`)}save();renderOps();toast('已放回待审核')},
+ opsBookBack(t){const k=t.dataset.id;if(k.startsWith('me:')){const id=k.slice(3),v=S.booked[id];S.booked[id]=v==='done'?'contacted':true}else{const b=ops().bookQ.find(x=>x.id===k);b.st=b.st==='done'?'contacted':'new'}opsLog('学院预约：状态退回上一步');save();renderOps()}
+});
+function bootOps(){document.documentElement.setAttribute('data-theme','light');document.body.classList.add('ops-mode','ops-on');document.title='群岛榜单 · 运营后台';ui.ops=true;const h=(location.hash||'').slice(1);ui.opsTab=OPS_TABS.some(t=>t[0]===h)?h:'home';renderOps()}
 (()=>{let tm=null,before=null;window.addEventListener('storage',e=>{if(e.key!==KEY)return;if(before===null)before=S.user?unreadMsgs():0;clearTimeout(tm);tm=setTimeout(()=>{const v=load();if(!v)return;S=Object.assign(fresh(),v);
  if(OPS_MODE){renderOps();toast('小程序端有新动态，已同步')}else{render();const u=S.user?unreadMsgs():0;toast(u>before?'收到幕后蜂巢的新消息':'运营后台有新处理，已同步')}before=null},200)})})();
 if(OPS_MODE)bootOps();else render();
 
 </script>
+
 
 </body>
 </html>
